@@ -35,8 +35,6 @@ HMM/
 ```
 
 ## Report
-According to the specs in the instructions here is my report—
-
 (Please note that there are no success metrics for Medin & Schafer 1978 since it was testing transfer! More on this later)
 
 - **Data:** For training, a pair of files (one with observations and one with corresponding states); for testing, also a pair of files (one with observations and one with corresponding states), although if you don't need to verify accuracy you wouldn't need the testing states file because this one the HMM will write
@@ -68,7 +66,7 @@ The command line sentence is parsed accurately for the most part. Please note, h
 
 Some of the inaccuracies in tagging are results of some punctuation being tagged as other punctuation (see above). This should not be happening, as exclaimation points and periods should not be treated as states and are in fact punctuation instead of parts of speech. I had to treat punctuation as parts of speech given the way some punctuation in the training sentences are actually given POS tags in the training tags. 
 
-However, one way I could improve model performance is finding some way to treat punctuation separately from tags. This could be as easy as in the training state separating punctuation from words, which I did try to implement but wasn't able to debug before the deadline.
+However, one way I could improve model performance is finding some way to treat punctuation separately from tags. This could be as easy as separating punctuation from words in the training state, which I did try to implement but wasn't able to debug before the deadline.
 
 ### Categorical learning
 Medin & Schafer (1978) (henceforth abbreviated MS78) is a categorical learning study where participants are presented with 9 stimuli that vary binary along 4 binary features (in my study encoded as either a `0` or a `1`), each stimulus labeled either category A or category B. They are then presented with 7 stimuli and tested on how they classify the stimuli. Most notably it shows **exemplar-based** instead of **rule-based** learning (kind of in line with Hopfield networks!—wonder how *that* would perform on this study), wherein participants have an exemplar for each category and assign category to new stimuli based on similarity to exemplars instead of going by a set of rules.
